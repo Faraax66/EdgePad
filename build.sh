@@ -11,8 +11,11 @@ cp Info.plist "$APP/Contents/"
 mkdir -p "$APP/Contents/Resources"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 
-swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos15.0" \
-  Sources/*.swift -o "$APP/Contents/MacOS/EdgePad"
+for arch in arm64 x86_64; do
+  swiftc -O -swift-version 5 -target "$arch-apple-macos15.0" \
+    Sources/*.swift -o "build/EdgePad-$arch"
+done
+lipo -create build/EdgePad-arm64 build/EdgePad-x86_64 -output "$APP/Contents/MacOS/EdgePad"
 
 # A fixed certificate keeps permissions across rebuilds.
 if security find-identity -p codesigning | grep -q "EdgePad Dev"; then
