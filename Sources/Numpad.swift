@@ -92,6 +92,12 @@ final class Numpad {
                      NSWorkspace.screensDidSleepNotification] {
             center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in self?.reset() }
         }
+        for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification,
+                     NSWorkspace.sessionDidBecomeActiveNotification] {
+            center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.reconnectTouches()
+            }
+        }
     }
 
     private func reset() {
@@ -223,30 +229,65 @@ final class Numpad {
     private typealias Register = @convention(c) (UnsafeMutableRawPointer?, Callback?) -> Void
     private typealias Start = @convention(c) (UnsafeMutableRawPointer?, Int32) -> Void
 
+        private var device: UnsafeMutableRawPointer?
+    private var reconnect: DispatchWorkItem?
+
+    private static let onTouch: Callback = { _, data, count, _, _ in
+        var touches: [(Int32, Double, Double)] = []
+        if let data {
+            for i in 0..<max(count, 0) {
+                let base = data + i * 96
+                let state = base.load(fromByteOffset: 20, as: Int32.self)
+                guard state == 3 || state == 4 else { continue }   // only real contact
+                touches.append((base.load(fromByteOffset: 24, as: Int32.self),
+                                Double(base.load(fromByteOffset: 32, as: Float.self)),
+                                Double(base.load(fromByteOffset: 36, as: Float.self))))
+            }
+        }
+        DispatchQueue.main.async { shared?.frame(touches) }
+    }
+
+    private let library = dlopen("/System/Library/PrivateFrameworks/MultitouchSupport.framework/MultitouchSupport", RTLD_LAZY)
+
+    private func function<T>(_ name: String, _ type: T.Type) -> T? {
+        guard let library, let symbol = dlsym(library, name) else { return nil }
+        return unsafeBitCast(symbol, to: type)
+    }
+
     private func startTouches() {
-        guard let lib = dlopen("/System/Library/PrivateFrameworks/MultitouchSupport.framework/MultitouchSupport", RTLD_LAZY),
-              let c = dlsym(lib, "MTDeviceCreateDefault"),
-              let r = dlsym(lib, "MTRegisterContactFrameCallback"),
-              let s = dlsym(lib, "MTDeviceStart"),
-              let device = unsafeBitCast(c, to: Create.self)() else {
+        guard let create = function("MTDeviceCreateDefault", Create.self),
+              let register = function("MTRegisterContactFrameCallback", Register.self),
+              let start = function("MTDeviceStart", Start.self),
+              let new = create() else {
             NSLog("EdgePad: trackpad not available")
             return
         }
-        unsafeBitCast(r, to: Register.self)(device, { _, data, count, _, _ in
-            var touches: [(Int32, Double, Double)] = []
-            if let data {
-                for i in 0..<max(count, 0) {
-                    let base = data + i * 96
-                    let state = base.load(fromByteOffset: 20, as: Int32.self)
-                    guard state == 3 || state == 4 else { continue }   // only real contact
-                    touches.append((base.load(fromByteOffset: 24, as: Int32.self),
-                                    Double(base.load(fromByteOffset: 32, as: Float.self)),
-                                    Double(base.load(fromByteOffset: 36, as: Float.self))))
-                }
-            }
-            DispatchQueue.main.async { shared?.frame(touches) }
-        })
-        unsafeBitCast(s, to: Start.self)(device, 0)
+        device = new
+        register(new, Self.onTouch)
+        start(new, 0)
+    }
+
+    private func stopTouches() {
+        typealias Action = @convention(c) (UnsafeMutableRawPointer?) -> Void
+        guard let device else { return }
+        function("MTUnregisterContactFrameCallback", Register.self)?(device, Self.onTouch)
+        function("MTDeviceStop", Action.self)?(device)
+        function("MTDeviceRelease", Action.self)?(device)
+        self.device = nil
+    }
+
+    private func reconnectTouches() {
+        reconnect?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.reset()
+            self.fingers = []
+            self.stopTouches()
+            self.startTouches()
+        }
+        reconnect = work
+        // Give the trackpad a moment to come back first.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
     }
 
     private var lastContact: [String: Double] = [:]
