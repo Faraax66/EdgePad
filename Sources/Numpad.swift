@@ -60,6 +60,7 @@ final class Numpad {
     private var active = false
     private let edges = Edges()
     private let windows = WindowGestures()
+    private let dividers = Dividers()    
     private var locked = false
     private var controlDown = false
     private var usedAsShortcut = false
@@ -94,6 +95,7 @@ final class Numpad {
     }
 
     private func reset() {
+        dividers.cancel()
         edges.cancel()
         windows.cancel()
         holdTimer?.cancel()
@@ -161,6 +163,7 @@ final class Numpad {
         default:
             if !active && edges.swallows(type) { return false }        
             if !active && type == .scrollWheel && windows.swallows(event) { return false }
+            if !active && dividers.swallows(type, event) { return false }
             if active {
                 if type == .mouseMoved { CGWarpMouseCursorPosition(anchor) }
                 return false

@@ -115,7 +115,7 @@ final class WindowGestures {
         set(window, r)
     }
 
-    private func windowUnder(_ point: CGPoint) -> AXUIElement? {
+    func windowUnder(_ point: CGPoint) -> AXUIElement? {
         let system = AXUIElementCreateSystemWide()
         AXUIElementSetMessagingTimeout(system, 0.1)
         var element: AXUIElement?
@@ -129,7 +129,7 @@ final class WindowGestures {
         return value as? String == kAXWindowRole ? element : nil
     }
 
-    private func frame(of window: AXUIElement) -> CGRect? {
+    func frame(of window: AXUIElement) -> CGRect? {
         var p: CFTypeRef?, s: CFTypeRef?
         guard AXUIElementCopyAttributeValue(window, kAXPositionAttribute as CFString, &p) == .success,
               AXUIElementCopyAttributeValue(window, kAXSizeAttribute as CFString, &s) == .success
@@ -140,7 +140,7 @@ final class WindowGestures {
         return CGRect(origin: origin, size: size)
     }
 
-    private func set(_ window: AXUIElement, _ r: CGRect) {
+    func set(_ window: AXUIElement, _ r: CGRect) {
         var origin = r.origin, size = r.size
         guard let p = AXValueCreate(.cgPoint, &origin), let s = AXValueCreate(.cgSize, &size) else { return }
         AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, p)

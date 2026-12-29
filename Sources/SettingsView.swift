@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage("overlayTheme") private var overlayTheme = "system"
     @AppStorage("edgeWidth") private var edgeWidth = 0.11
     @AppStorage("windowGestures") private var windowGestures = true
+    @AppStorage("dragDividers") private var dragDividers = true
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -42,6 +43,7 @@ struct SettingsView: View {
             }
             Section("Window gestures") {
                 Toggle("Swipe on the top of a window", isOn: $windowGestures)
+                Toggle("Drag dividers", isOn: $dragDividers)
             }
             Section("General") {
                 Toggle("Open at login", isOn: Binding(get: { openAtLogin }, set: setOpenAtLogin))
