@@ -17,7 +17,7 @@ final class Edges {
     private var lastTap = (corner: "", time: 0.0)
     private var swallowClicksUntil = 0.0
     private var anchor = CGPoint.zero
-
+    private var seen = (x: 0.0, y: 0.0)   // where the finger was in the last frame
 
     /// Called by the event tap. True means "don't pass this mouse event on".
     func swallows(_ type: CGEventType) -> Bool {
@@ -57,9 +57,12 @@ final class Edges {
         let flags = Trigger.flags
         let option = Trigger.sliders.isHeld(flags) && !Trigger.sliders.hasExtras(flags, allowShift: true)
         let (id, x, y) = touches[0]
-        if phase == .pending {
-            NSLog("%@", "edges n=\(touches.count) key=\(option) sameFinger=\(id == finger) x=\(x) dx=\(x - start.x) dy=\(y - start.y)")
+        // At the outer edge the trackpad can renumber a finger mid-slide.
+        if (phase == .pending || phase == .sliding) && touches.count == 1
+            && abs(x - seen.x) < 0.03 && abs(y - seen.y) < 0.05 {
+            finger = id
         }
+        seen = (x, y)
 
         // A second finger, or letting go of Option, ends the gesture for good.
         if touches.count > 1 || (phase != .idle && (!option || id != finger)) {
