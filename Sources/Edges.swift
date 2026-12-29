@@ -3,6 +3,10 @@ import AudioToolbox
 
 private let cornerWidth = 0.12, cornerHeight = 0.18, sensitivity = 0.5
 private var edgeWidth: Double { UserDefaults.standard.object(forKey: "edgeWidth") as? Double ?? 0.11 }
+private func flag(_ key: String, _ fallback: Bool) -> Bool {
+    UserDefaults.standard.object(forKey: key) as? Bool ?? fallback
+}
+private var holdPointer: Bool { flag("holdPointer", true) }
 
 final class Edges {
     private enum Phase { case idle, pending, sliding, ignore }   // ignore = until all fingers lift
@@ -20,8 +24,9 @@ final class Edges {
         let holding = phase == .pending || phase == .sliding
         if type == .scrollWheel { return holding }
         if type == .mouseMoved {
-            if holding { CGWarpMouseCursorPosition(anchor) }
-            return holding
+            let held = holding && holdPointer
+            if held { CGWarpMouseCursorPosition(anchor) }
+            return held
         }
         return holding || ProcessInfo.processInfo.systemUptime < swallowClicksUntil
     }
@@ -67,25 +72,37 @@ final class Edges {
             finger = id
             start = (x, y, now)
             anchor = CGEvent(source: nil)?.location ?? .zero
-            CGAssociateMouseAndMouseCursorPosition(0)
+            if holdPointer { CGAssociateMouseAndMouseCursorPosition(0) }
         case .pending:
             if min(start.x, 1 - start.x) >= edgeWidth { return }   // corner: taps only
-            if abs(x - start.x) > 0.08 { abandon(); return }   // moving off the edge
+            if abs(x - start.x) > 0.08 { abandon(); return }
             guard now - start.time > 0.08, abs(y - start.y) > 0.025 else { return }
             phase = .sliding
             lastY = y
-            level = Double(start.x < 0.5 ? Brightness.get() : Volume.get())
+            let brightness = (start.x < 0.5) != flag("swapSides", false)
+            level = Double(brightness ? Brightness.get() : Volume.get())
             shown = level
-            hideCursorInBackground()
+            if holdPointer { hideCursorInBackground() }
         case .sliding:
-            level = min(1, max(0, level + (y - lastY) * sensitivity))
+            let speed = UserDefaults.standard.object(forKey: "sensitivity") as? Double ?? sensitivity
+            level = min(1, max(0, level + (y - lastY) * speed))
             lastY = y
-            let stepped = (level * 64).rounded() / 64   // quarter steps
+            let fine = flag("preciseSliding", true)
+                || (flag("fineControl", true) && flags.contains(.maskShift))
+            let steps = fine ? 64.0 : 16.0
+            let stepped = (level * steps).rounded() / steps
             guard stepped != shown else { return }
             shown = stepped
-            if start.x < 0.5 { Brightness.set(Float(stepped)) } else { Volume.set(Float(stepped)) }
-            hud.show("\(start.x < 0.5 ? "Brightness" : "Volume") \(Int((stepped * 100).rounded()))%")
-            NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+            let brightness = (start.x < 0.5) != flag("swapSides", false)
+            if brightness { Brightness.set(Float(stepped)) } else { Volume.set(Float(stepped)) }
+            if flag("showPercentage", true) {
+                hud.show("\(brightness ? "Brightness" : "Volume") \(Int((stepped * 100).rounded()))%")
+            }
+            let haptic = UserDefaults.standard.string(forKey: "haptics") ?? "light"
+            if haptic != "off" {
+                NSHapticFeedbackManager.defaultPerformer.perform(
+                    haptic == "strong" ? .levelChange : .alignment, performanceTime: .now)
+            }
         case .ignore:
             break
         }
