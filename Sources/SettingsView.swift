@@ -7,6 +7,7 @@ struct SettingsView: View {
     @State private var openAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginError: String?
     @AppStorage("overlayTheme") private var overlayTheme = "system"
+    @AppStorage("edgeWidth") private var edgeWidth = 0.11
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -25,6 +26,19 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            Section("Sliding edges") {
+                Slider(value: $edgeWidth, in: 0.04...0.20) {
+                    Text("Width \(Int((edgeWidth * 100).rounded()))%")
+                }
+                HStack(spacing: 0) {
+                    Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
+                    Color.gray.opacity(0.12)
+                    Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
+                }
+                .frame(width: 210, height: 140)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .frame(maxWidth: .infinity)
+            }
             Section("General") {
                 Toggle("Open at login", isOn: Binding(get: { openAtLogin }, set: setOpenAtLogin))
                 Toggle("Show icon in menu bar", isOn: $showMenuBarIcon)
@@ -41,7 +55,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 420, height: 480)
+        .frame(width: 420, height: 720)
         .onReceive(timer) { _ in
             accessibility = Permissions.accessibility
             inputMonitoring = Permissions.inputMonitoring

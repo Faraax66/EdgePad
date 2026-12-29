@@ -42,18 +42,23 @@ private final class OverlayView: NSView {
         for k in keys {
             let r = CGRect(x: area.minX + k.rect.minX * area.width, y: area.minY + k.rect.minY * area.height,
                            width: k.rect.width * area.width, height: k.rect.height * area.height)
-            (k.label == pressed ? NSColor.systemOrange
-                                : NSColor(white: dark ? 0.28 : 0.97, alpha: 0.7)).setFill()
+            let isPressed = k.label == pressed
+            (isPressed ? (dark ? NSColor.white : NSColor.black)
+                       : NSColor(white: dark ? 0.28 : 0.97, alpha: 0.7)).setFill()
             NSBezierPath(roundedRect: r, xRadius: 10, yRadius: 10).fill()
-            let size = k.label.size(withAttributes: attributes)
+
+            var textAttributes = attributes
+            if isPressed { textAttributes[.foregroundColor] = dark ? NSColor.black : NSColor.white }
+            let size = k.label.size(withAttributes: textAttributes)
             k.label.draw(at: CGPoint(x: r.midX - size.width / 2, y: r.midY - size.height / 2),
-                         withAttributes: attributes)
+                         withAttributes: textAttributes)
         }
     }
 }
 
 final class Numpad {
     private var active = false
+    private let edges = Edges()
     private var locked = false
     private var controlDown = false
     private var usedAsShortcut = false
@@ -88,6 +93,7 @@ final class Numpad {
     }
 
     private func reset() {
+        edges.cancel()
         holdTimer?.cancel()
         locked = false
         controlDown = false
@@ -151,6 +157,7 @@ final class Numpad {
             if controlDown { cancelForShortcut() }
             return true
         default:
+            if !active && edges.swallows(type) { return false }        
             if active {
                 if type == .mouseMoved { CGWarpMouseCursorPosition(anchor) }
                 return false
@@ -238,6 +245,7 @@ final class Numpad {
     private var lastContact: [String: Double] = [:]
 
     private func frame(_ touches: [(Int32, Double, Double)]) {
+        if active { edges.cancel() } else { edges.frame(touches) }
         let now = ProcessInfo.processInfo.systemUptime
         for (id, x, y) in touches {
             let point = CGPoint(x: x, y: 1 - y)
