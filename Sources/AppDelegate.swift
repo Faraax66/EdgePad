@@ -5,8 +5,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
     private var iconShown: Bool?
+    private let numpad = Numpad()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        numpad.start()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = NSImage(systemSymbolName: "circle.grid.3x3.fill",
                                    accessibilityDescription: "EdgePad")
