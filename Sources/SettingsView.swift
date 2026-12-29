@@ -6,6 +6,7 @@ struct SettingsView: View {
     @State private var inputMonitoring = Permissions.inputMonitoring
     @State private var openAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginError: String?
+    @AppStorage("overlayTheme") private var overlayTheme = "system"
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -15,6 +16,14 @@ struct SettingsView: View {
             Section("Permissions") {
                 row("Accessibility", accessibility, Permissions.requestAccessibility)
                 row("Input Monitoring", inputMonitoring, Permissions.requestInputMonitoring)
+            }
+            Section("Numpad") {
+                Picker("Overlay theme", selection: $overlayTheme) {
+                    Text("System").tag("system")
+                    Text("Light").tag("light")
+                    Text("Dark").tag("dark")
+                }
+                .pickerStyle(.segmented)
             }
             Section("General") {
                 Toggle("Open at login", isOn: Binding(get: { openAtLogin }, set: setOpenAtLogin))
@@ -32,7 +41,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 420, height: 400)
+        .frame(width: 420, height: 480)
         .onReceive(timer) { _ in
             accessibility = Permissions.accessibility
             inputMonitoring = Permissions.inputMonitoring

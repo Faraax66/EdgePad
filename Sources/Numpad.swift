@@ -29,15 +29,21 @@ private final class OverlayView: NSView {
     override var isFlipped: Bool { true }
 
     override func draw(_ dirtyRect: NSRect) {
-        NSColor(white: 0.85, alpha: 0.85).setFill()
+        let theme = UserDefaults.standard.string(forKey: "overlayTheme") ?? "system"
+        let dark = theme == "dark" || (theme == "system" &&
+            NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua)
+
+        NSColor(white: dark ? 0.10 : 0.85, alpha: 0.6).setFill()
         NSBezierPath(roundedRect: bounds, xRadius: 18, yRadius: 18).fill()
         let area = bounds.insetBy(dx: 16, dy: 18)
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 24), .foregroundColor: NSColor.darkGray]
+            .font: NSFont.systemFont(ofSize: 24),
+            .foregroundColor: dark ? NSColor.white : NSColor.darkGray]
         for k in keys {
             let r = CGRect(x: area.minX + k.rect.minX * area.width, y: area.minY + k.rect.minY * area.height,
                            width: k.rect.width * area.width, height: k.rect.height * area.height)
-            (k.label == pressed ? NSColor.systemOrange : NSColor(white: 0.97, alpha: 0.95)).setFill()
+            (k.label == pressed ? NSColor.systemOrange
+                                : NSColor(white: dark ? 0.28 : 0.97, alpha: 0.7)).setFill()
             NSBezierPath(roundedRect: r, xRadius: 10, yRadius: 10).fill()
             let size = k.label.size(withAttributes: attributes)
             k.label.draw(at: CGPoint(x: r.midX - size.width / 2, y: r.midY - size.height / 2),
@@ -97,6 +103,7 @@ final class Numpad {
             if let screen = NSScreen.main?.visibleFrame {
                 panel.setFrameOrigin(NSPoint(x: screen.midX - 210, y: screen.minY + 40))
             }
+            view.needsDisplay = true
             panel.orderFrontRegardless()
         } else {
             view.pressed = nil
