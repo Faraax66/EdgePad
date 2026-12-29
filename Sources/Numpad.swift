@@ -216,6 +216,8 @@ final class Numpad {
             if let data {
                 for i in 0..<max(count, 0) {
                     let base = data + i * 96
+                    let state = base.load(fromByteOffset: 20, as: Int32.self)
+                    guard state == 3 || state == 4 else { continue }   // only real contact
                     touches.append((base.load(fromByteOffset: 24, as: Int32.self),
                                     Double(base.load(fromByteOffset: 32, as: Float.self)),
                                     Double(base.load(fromByteOffset: 36, as: Float.self))))
@@ -226,14 +228,20 @@ final class Numpad {
         unsafeBitCast(s, to: Start.self)(device, 0)
     }
 
+    private var lastContact: [String: Double] = [:]
+
     private func frame(_ touches: [(Int32, Double, Double)]) {
-        for (id, x, y) in touches where !fingers.contains(id) {
-            // Three or more fingers is a swipe or a palm, not typing.
-            guard active, touches.count < 3 else { continue }
+        let now = ProcessInfo.processInfo.systemUptime
+        for (id, x, y) in touches {
             let point = CGPoint(x: x, y: 1 - y)
-            if let k = keys.first(where: { $0.rect.insetBy(dx: -0.001, dy: -0.001).contains(point) }) {
+            guard let k = keys.first(where: { $0.rect.insetBy(dx: -0.001, dy: -0.001).contains(point) })
+            else { continue }
+            // New finger, fewer than three down, and the key has been free for a moment.
+            if !fingers.contains(id), active, touches.count < 3,
+                    now - (lastContact[k.label] ?? 0) > 0.07 {
                 type(k)
             }
+            lastContact[k.label] = now
         }
         fingers = Set(touches.map { $0.0 })
     }
