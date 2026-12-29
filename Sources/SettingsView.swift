@@ -159,13 +159,23 @@ struct SettingsView: View {
                     Text("Width \(Int((edgeWidth * 100).rounded()))%")
                     Text("How far in from each side a slide can start")
                 }
-                HStack(spacing: 0) {
-                    Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
-                    Color.gray.opacity(0.12)
-                    Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
+                                HStack(spacing: 16) {
+                    Image(systemName: swapSides ? "speaker.wave.2.fill" : "sun.max.fill")
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30)
+                    HStack(spacing: 0) {
+                        Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
+                        Color.gray.opacity(0.12)
+                        Color.gray.opacity(0.45).frame(width: 210 * edgeWidth)
+                    }
+                    .frame(width: 210, height: 130)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    Image(systemName: swapSides ? "sun.max.fill" : "speaker.wave.2.fill")
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30)
                 }
-                .frame(width: 210, height: 130)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
                 .frame(maxWidth: .infinity)
                 toggle("Swap sides", "Off: brightness left, volume right. On: the reverse", $swapSides)
             }
