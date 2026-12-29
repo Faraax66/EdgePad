@@ -24,7 +24,7 @@ private let keys = [
     key("0", 82, 345, 531, 365, 127), key(".", 65, 745, 531, 171, 127),
 ]
 
-private final class OverlayView: NSView {
+final class OverlayView: NSView {
     var pressed: String? { didSet { needsDisplay = true } }
     override var isFlipped: Bool { true }
 
@@ -37,7 +37,7 @@ private final class OverlayView: NSView {
         NSBezierPath(roundedRect: bounds, xRadius: 18, yRadius: 18).fill()
         let area = bounds.insetBy(dx: 16, dy: 18)
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 24),
+            .font: NSFont.systemFont(ofSize: 21),
             .foregroundColor: dark ? NSColor.white : NSColor.darkGray]
         for k in keys {
             let r = CGRect(x: area.minX + k.rect.minX * area.width, y: area.minY + k.rect.minY * area.height,
@@ -71,7 +71,7 @@ final class Numpad {
     private var fingers = Set<Int32>()
     private var anchor = CGPoint.zero
     private var panel: NSPanel!
-    private let view = OverlayView(frame: NSRect(x: 0, y: 0, width: 420, height: 300))
+    private let view = OverlayView(frame: NSRect(x: 0, y: 0, width: 360, height: 257))
 
     func start() {
         shared = self
@@ -111,7 +111,7 @@ final class Numpad {
         if on {
             anchor = CGEvent(source: nil)?.location ?? .zero
             if let screen = NSScreen.main?.visibleFrame {
-                panel.setFrameOrigin(NSPoint(x: screen.midX - 210, y: screen.minY + 40))
+                panel.setFrameOrigin(NSPoint(x: screen.midX - view.frame.width / 2, y: screen.minY + 40))
             }
             view.needsDisplay = true
             panel.orderFrontRegardless()
@@ -150,6 +150,7 @@ final class Numpad {
 
         switch type {
         case .flagsChanged:
+            Trigger.flags = event.flags
             controlChanged(event.flags)
             return true
         case .keyDown:
@@ -181,8 +182,8 @@ final class Numpad {
     }
 
     private func controlChanged(_ flags: CGEventFlags) {
-        let control = flags.contains(.maskControl)
-        let others = !flags.intersection([.maskCommand, .maskAlternate, .maskShift]).isEmpty
+        let control = Trigger.numpad.isHeld(flags)
+        let others = Trigger.numpad.hasExtras(flags)
         let now = ProcessInfo.processInfo.systemUptime
 
         if control && !controlDown {

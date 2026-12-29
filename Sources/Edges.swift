@@ -17,7 +17,7 @@ final class Edges {
     private var lastTap = (corner: "", time: 0.0)
     private var swallowClicksUntil = 0.0
     private var anchor = CGPoint.zero
-    private let hud = HUD()
+
 
     /// Called by the event tap. True means "don't pass this mouse event on".
     func swallows(_ type: CGEventType) -> Bool {
@@ -53,8 +53,8 @@ final class Edges {
             cancel()
             return
         }
-        let flags = CGEventSource.flagsState(.combinedSessionState)
-        let option = flags.contains(.maskAlternate) && !flags.contains(.maskCommand) && !flags.contains(.maskControl)
+        let flags = Trigger.flags
+        let option = Trigger.sliders.isHeld(flags) && !Trigger.sliders.hasExtras(flags, allowShift: true)
         let (id, x, y) = touches[0]
 
         // A second finger, or letting go of Option, ends the gesture for good.
@@ -96,7 +96,7 @@ final class Edges {
             let brightness = (start.x < 0.5) != flag("swapSides", false)
             if brightness { Brightness.set(Float(stepped)) } else { Volume.set(Float(stepped)) }
             if flag("showPercentage", true) {
-                hud.show("\(brightness ? "Brightness" : "Volume") \(Int((stepped * 100).rounded()))%")
+                OSD.show(brightness ? OSD.brightness : OSD.volume, level: stepped)
             }
             let haptic = UserDefaults.standard.string(forKey: "haptics") ?? "light"
             if haptic != "off" {
@@ -118,22 +118,9 @@ final class Edges {
             return
         }
         lastTap = ("", 0)
-        switch corner {
-        case "topLeft": screenshot()
-        case "topRight": Volume.toggleMute(); hud.show(Volume.muted ? "Muted" : "Sound on")
-        case "bottomLeft": _ = try? Process.run(URL(fileURLWithPath: "/usr/bin/pmset"), arguments: ["displaysleepnow"])
-        default: break
-        }
+        CornerAction.saved(corner).run()
     }
 
-    private func screenshot() {   // same as pressing Command+Shift+3
-        let source = CGEventSource(stateID: .privateState)
-        for down in [true, false] {
-            let event = CGEvent(keyboardEventSource: source, virtualKey: 20, keyDown: down)
-            event?.flags = [.maskCommand, .maskShift]
-            event?.post(tap: .cghidEventTap)
-        }
-    }
 
     private func hideCursorInBackground() {
         typealias Connection = @convention(c) () -> Int32
@@ -202,40 +189,112 @@ private enum Brightness {   // built-in display, through Apple's private Display
     }
 }
 
-private final class HUD {
-    private let label = NSTextField(labelWithString: "")
-    private var hide: DispatchWorkItem?
-    private lazy var panel: NSPanel = {
-        let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 220, height: 56),
-                        styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        let back = NSVisualEffectView(frame: p.contentView!.bounds)
-        back.material = .hudWindow
-        back.state = .active
-        back.wantsLayer = true
-        back.layer?.cornerRadius = 16
-        label.frame = NSRect(x: 0, y: 17, width: 220, height: 22)
-        label.alignment = .center
-        label.font = .systemFont(ofSize: 16, weight: .medium)
-        back.addSubview(label)
-        p.contentView = back
-        p.isOpaque = false
-        p.backgroundColor = .clear
-        p.level = .statusBar
-        p.ignoresMouseEvents = true
-        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        return p
-    }()
+// The built-in macOS on-screen indicator, through Apple's private OSD framework.
+private enum OSD {
+    static let brightness: Int64 = 1, volume: Int64 = 3, mute: Int64 = 4
 
-    func show(_ text: String) {
-        let p = panel
-        label.stringValue = text
-        if let screen = NSScreen.main?.visibleFrame {
-            p.setFrameOrigin(NSPoint(x: screen.midX - 110, y: screen.minY + 80))
+    static func show(_ image: Int64, level: Double) {
+        typealias Show = @convention(c) (AnyObject, Selector, Int64, UInt32, UInt32, UInt32,
+                                         UInt32, UInt32, Bool) -> Void
+        _ = dlopen("/System/Library/PrivateFrameworks/OSD.framework/OSD", RTLD_LAZY)
+        let shared = NSSelectorFromString("sharedManager")
+        let selector = NSSelectorFromString(
+            "showImage:onDisplayID:priority:msecUntilFade:filledChiclets:totalChiclets:locked:")
+        guard let type = NSClassFromString("OSDManager") as? NSObject.Type,
+              let manager = type.perform(shared)?.takeUnretainedValue() as? NSObject,
+              manager.responds(to: selector) else { return }
+        let send = unsafeBitCast(manager.method(for: selector), to: Show.self)
+        send(manager, selector, image, CGMainDisplayID(), 0x1f4, 1000,
+             UInt32((level * 64).rounded()), 64, false)
+    }
+}
+enum CornerAction: String, CaseIterable, Identifiable {
+    case nothing, muteSound, muteMic, playPause, nextTrack, missionControl
+    case appWindows, showDesktop, spotlight, screenshot, lockScreen, sleepDisplay
+    var id: Self { self }
+
+    var name: String {
+        switch self {
+        case .nothing: "Nothing"
+        case .muteSound: "Mute sound"
+        case .muteMic: "Mute microphone"
+        case .playPause: "Play or pause"
+        case .nextTrack: "Next track"
+        case .missionControl: "Mission Control"
+        case .appWindows: "App windows"
+        case .showDesktop: "Show desktop"
+        case .spotlight: "Spotlight"
+        case .screenshot: "Screenshot"
+        case .lockScreen: "Lock screen"
+        case .sleepDisplay: "Sleep display"
         }
-        p.orderFrontRegardless()
-        hide?.cancel()
-        let work = DispatchWorkItem { p.orderOut(nil) }
-        hide = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
+    }
+
+    static func standard(_ corner: String) -> CornerAction {
+        ["topLeft": .screenshot, "topRight": .muteSound, "bottomLeft": .sleepDisplay][corner] ?? .nothing
+    }
+
+    static func saved(_ corner: String) -> CornerAction {
+        CornerAction(rawValue: UserDefaults.standard.string(forKey: "corner_" + corner) ?? "")
+            ?? standard(corner)
+    }
+
+    func run() {
+        switch self {
+        case .nothing: break
+        case .muteSound:
+            Volume.toggleMute()
+            OSD.show(Volume.muted ? OSD.mute : OSD.volume, level: Volume.muted ? 0 : Double(Volume.get()))
+        case .muteMic: toggleMicrophone()
+        case .playPause: media(16)
+        case .nextTrack: media(17)
+        case .missionControl: dock("com.apple.expose.awake")
+        case .appWindows: dock("com.apple.expose.front.awake")
+        case .showDesktop: dock("com.apple.showdesktop.awake")
+        case .spotlight: press(49, .maskCommand)
+        case .screenshot: press(20, [.maskCommand, .maskShift])
+        case .lockScreen: press(12, [.maskCommand, .maskControl])
+        case .sleepDisplay:
+            _ = try? Process.run(URL(fileURLWithPath: "/usr/bin/pmset"), arguments: ["displaysleepnow"])
+        }
+    }
+
+    private func press(_ code: CGKeyCode, _ flags: CGEventFlags) {
+        let source = CGEventSource(stateID: .privateState)
+        for down in [true, false] {
+            let event = CGEvent(keyboardEventSource: source, virtualKey: code, keyDown: down)
+            event?.flags = flags
+            event?.post(tap: .cghidEventTap)
+        }
+    }
+
+    private func media(_ key: Int) {
+        for state in [0xA, 0xB] {   // down, up
+            NSEvent.otherEvent(with: .systemDefined, location: .zero,
+                modifierFlags: NSEvent.ModifierFlags(rawValue: UInt(state << 8)), timestamp: 0,
+                windowNumber: 0, context: nil, subtype: 8, data1: (key << 16) | (state << 8),
+                data2: -1)?.cgEvent?.post(tap: .cghidEventTap)
+        }
+    }
+
+    private func dock(_ name: String) {
+        typealias Send = @convention(c) (CFString, Int32) -> Void
+        if let f = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CoreDockSendNotification") {
+            unsafeBitCast(f, to: Send.self)(name as CFString, 0)
+        }
+    }
+
+    private func toggleMicrophone() {
+        var device = AudioDeviceID(0), size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        var address = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultInputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+        AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &address, 0, nil, &size, &device)
+        address.mSelector = kAudioDevicePropertyMute
+        address.mScope = kAudioDevicePropertyScopeInput
+        var muted = UInt32(0), length = UInt32(4)
+        AudioObjectGetPropertyData(device, &address, 0, nil, &length, &muted)
+        muted = muted == 0 ? 1 : 0
+        AudioObjectSetPropertyData(device, &address, 0, nil, 4, &muted)
+        NSSound(named: muted == 1 ? "Bottle" : "Pop")?.play()   // there's no on-screen indicator
     }
 }
