@@ -47,6 +47,7 @@ final class Edges {
     }
 
     func frame(_ touches: [(Int32, Double, Double)]) {
+        if touches.isEmpty && phase == .pending { NSLog("edges lifted while pending") }
         let now = ProcessInfo.processInfo.systemUptime
         if touches.isEmpty {
             if phase == .pending { tapped(now) }
@@ -56,6 +57,9 @@ final class Edges {
         let flags = Trigger.flags
         let option = Trigger.sliders.isHeld(flags) && !Trigger.sliders.hasExtras(flags, allowShift: true)
         let (id, x, y) = touches[0]
+        if phase == .pending {
+            NSLog("%@", "edges n=\(touches.count) key=\(option) sameFinger=\(id == finger) x=\(x) dx=\(x - start.x) dy=\(y - start.y)")
+        }
 
         // A second finger, or letting go of Option, ends the gesture for good.
         if touches.count > 1 || (phase != .idle && (!option || id != finger)) {
