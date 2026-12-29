@@ -44,6 +44,40 @@ private struct CornerPicker: View {
         .background(Color.gray.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
     }
 }
+private struct CornerPreview: View {
+    @AppStorage("corner_topLeft") private var topLeft = CornerAction.standard("topLeft")
+    @AppStorage("corner_topRight") private var topRight = CornerAction.standard("topRight")
+    @AppStorage("corner_bottomLeft") private var bottomLeft = CornerAction.standard("bottomLeft")
+    @AppStorage("corner_bottomRight") private var bottomRight = CornerAction.standard("bottomRight")
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 14).fill(Color.gray.opacity(0.12))
+            zone(topLeft, .topLeading)
+            zone(topRight, .topTrailing)
+            zone(bottomLeft, .bottomLeading)
+            zone(bottomRight, .bottomTrailing)
+            Text("Trackpad").foregroundStyle(.tertiary)
+        }
+        .frame(width: 320, height: 200)
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func zone(_ action: CornerAction, _ place: Alignment) -> some View {
+        let used = action != .nothing
+        return ZStack(alignment: place) {
+            Color.clear
+            Rectangle()
+                .fill(used ? Color.accentColor.opacity(0.6) : Color.gray.opacity(0.25))
+                .frame(width: 320 * 0.12, height: 200 * 0.18)
+            Text(action.name)
+                .font(.caption)
+                .foregroundStyle(used ? .primary : .secondary)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 40)
+        }
+    }
+}
 struct SettingsView: View {
     @State private var page: Page = Permissions.allGranted ? .general : .permissions
     @State private var accessibility = Permissions.accessibility
@@ -165,6 +199,8 @@ struct SettingsView: View {
                     CornerPicker(title: "Bottom left", corner: "bottomLeft")
                     CornerPicker(title: "Bottom right", corner: "bottomRight")
                 }
+                    CornerPreview()
+                    .frame(maxWidth: .infinity)
             }
         case .windows:
             Section("Window gestures") {
