@@ -51,7 +51,6 @@ final class Edges {
         let flags = CGEventSource.flagsState(.combinedSessionState)
         let option = flags.contains(.maskAlternate) && !flags.contains(.maskCommand) && !flags.contains(.maskControl)
         let (id, x, y) = touches[0]
-        NSLog("%@", "edges \(phase) option=\(option) n=\(touches.count) x=\(x) y=\(y)")
 
         // A second finger, or letting go of Option, ends the gesture for good.
         if touches.count > 1 || (phase != .idle && (!option || id != finger)) {

@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var loginError: String?
     @AppStorage("overlayTheme") private var overlayTheme = "system"
     @AppStorage("edgeWidth") private var edgeWidth = 0.11
+    @AppStorage("windowGestures") private var windowGestures = true
     @AppStorage("showMenuBarIcon") private var showMenuBarIcon = true
 
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -38,6 +39,9 @@ struct SettingsView: View {
                 .frame(width: 210, height: 140)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .frame(maxWidth: .infinity)
+            }
+            Section("Window gestures") {
+                Toggle("Swipe on the top of a window", isOn: $windowGestures)
             }
             Section("General") {
                 Toggle("Open at login", isOn: Binding(get: { openAtLogin }, set: setOpenAtLogin))

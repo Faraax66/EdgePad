@@ -59,6 +59,7 @@ private final class OverlayView: NSView {
 final class Numpad {
     private var active = false
     private let edges = Edges()
+    private let windows = WindowGestures()
     private var locked = false
     private var controlDown = false
     private var usedAsShortcut = false
@@ -94,6 +95,7 @@ final class Numpad {
 
     private func reset() {
         edges.cancel()
+        windows.cancel()
         holdTimer?.cancel()
         locked = false
         controlDown = false
@@ -158,6 +160,7 @@ final class Numpad {
             return true
         default:
             if !active && edges.swallows(type) { return false }        
+            if !active && type == .scrollWheel && windows.swallows(event) { return false }
             if active {
                 if type == .mouseMoved { CGWarpMouseCursorPosition(anchor) }
                 return false
