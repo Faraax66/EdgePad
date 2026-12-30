@@ -10,9 +10,9 @@ A macOS menu bar app that turns your trackpad into a numpad and adds edge contro
 ### Numpad
 <img src="screenshots/Numpad.png" alt="Numpad preview in light mode" width="600">
 
+### Sliding | Corner actions
 - **Sliders:** hold Option and slide along the left edge (brightness) or right edge (volume).
 - **Corners:** hold Option and double-tap a corner to run an action.
-### Sliding | Corner actions
 <img src="screenshots/Sliding | Corners.png" alt="Sliding edges settings" width="600">
 
 - **Window gestures:** two-finger swipe on a window's title bar to fill, halve, quarter, restore or minimize.
