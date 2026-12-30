@@ -2,6 +2,8 @@
 
 A macOS menu bar app that turns your trackpad into a numpad and adds edge controls.
 
+![How EdgePad works](screenshots/demo.svg)
+
 **Tested on macOS 15.8.5 (Apple silicon).** Newer versions and Intel Macs are untested.
 
 ## Features

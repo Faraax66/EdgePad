@@ -1,0 +1,680 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <clipPath id="screenClip">
+      <rect x="80" y="32" width="640" height="380" rx="18" />
+    </clipPath>
+    <clipPath id="tpClip">
+      <rect x="140" y="516" width="520" height="340" rx="28" />
+    </clipPath>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+  /* Scene visibility (21s total: 3s each = 14.2857%) */
+  .s1 { animation: vis1 21s linear infinite; }
+  .s2 { animation: vis2 21s linear infinite; }
+  .s3 { animation: vis3 21s linear infinite; }
+  .s4 { animation: vis4 21s linear infinite; }
+  .s5 { animation: vis5 21s linear infinite; }
+  .s6 { animation: vis6 21s linear infinite; }
+  .s7 { animation: vis7 21s linear infinite; }
+
+  @keyframes vis1 {
+    0%, 14.1% { opacity: 1; }
+    14.28%, 100% { opacity: 0; }
+  }
+  @keyframes vis2 {
+    0%, 14.27% { opacity: 0; }
+    14.28%, 28.4% { opacity: 1; }
+    28.57%, 100% { opacity: 0; }
+  }
+  @keyframes vis3 {
+    0%, 28.56% { opacity: 0; }
+    28.57%, 42.7% { opacity: 1; }
+    42.85%, 100% { opacity: 0; }
+  }
+  @keyframes vis4 {
+    0%, 42.84% { opacity: 0; }
+    42.85%, 57% { opacity: 1; }
+    57.14%, 100% { opacity: 0; }
+  }
+  @keyframes vis5 {
+    0%, 57.13% { opacity: 0; }
+    57.14%, 71.3% { opacity: 1; }
+    71.42%, 100% { opacity: 0; }
+  }
+  @keyframes vis6 {
+    0%, 71.41% { opacity: 0; }
+    71.42%, 85.6% { opacity: 1; }
+    85.71%, 100% { opacity: 0; }
+  }
+  @keyframes vis7 {
+    0%, 85.7% { opacity: 0; }
+    85.71%, 99.9% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Keycap states */
+  .k-ctrl-s1 { animation: kPressHold1 21s linear infinite; }
+  @keyframes kPressHold1 {
+    0%, 13.8% { fill: #d0d0d5; stroke: #8e8e93; }
+    14.28%, 100% { fill: #ffffff; stroke: #c7c7cc; }
+  }
+  .k-ctrl-s2 { animation: kDoubleTap2 21s linear infinite; }
+  @keyframes kDoubleTap2 {
+    0%, 14.5% { fill: #ffffff; stroke: #c7c7cc; }
+    15.2%, 16.5% { fill: #d0d0d5; stroke: #8e8e93; }
+    16.8%, 17.5% { fill: #ffffff; stroke: #c7c7cc; }
+    17.8%, 19.2% { fill: #d0d0d5; stroke: #8e8e93; }
+    19.6%, 100% { fill: #ffffff; stroke: #c7c7cc; }
+  }
+  .k-opt { fill: #d0d0d5; stroke: #8e8e93; }
+  .k-esc-s2 { animation: kEscFlash 21s linear infinite; }
+  @keyframes kEscFlash {
+    0%, 24.5% { fill: #ffffff; stroke: #c7c7cc; }
+    25.2%, 26.8% { fill: #d0d0d5; stroke: #8e8e93; }
+    27.2%, 100% { fill: #ffffff; stroke: #c7c7cc; }
+  }
+
+  /* Shared trackpad overlays */
+  .tp-numpad-layer { animation: tpNumVis 21s linear infinite; }
+  @keyframes tpNumVis {
+    0%, 28.4% { opacity: 1; }
+    28.57%, 100% { opacity: 0; }
+  }
+  .tp-edge-layer { animation: tpEdgeVis 21s linear infinite; }
+  @keyframes tpEdgeVis {
+    0%, 28.56% { opacity: 0; }
+    28.57%, 71.3% { opacity: 1; }
+    71.42%, 100% { opacity: 0; }
+  }
+
+  /* SCENE 1: Numpad hold - tap 7, 8, 9 */
+  .s1-digit7 { animation: s1d7 21s linear infinite; }
+  .s1-digit8 { animation: s1d8 21s linear infinite; }
+  .s1-digit9 { animation: s1d9 21s linear infinite; }
+  @keyframes s1d7 { 0%, 3.1% { opacity: 0; } 3.3%, 14.2% { opacity: 1; } 14.28%, 100% { opacity: 0; } }
+  @keyframes s1d8 { 0%, 6.5% { opacity: 0; } 6.7%, 14.2% { opacity: 1; } 14.28%, 100% { opacity: 0; } }
+  @keyframes s1d9 { 0%, 9.8% { opacity: 0; } 10.0%, 14.2% { opacity: 1; } 14.28%, 100% { opacity: 0; } }
+
+  .s1-k7 { animation: s1k7 21s linear infinite; }
+  .s1-k8 { animation: s1k8 21s linear infinite; }
+  .s1-k9 { animation: s1k9 21s linear infinite; }
+  @keyframes s1k7 { 0%, 2.6% { fill: #f5f3f3; } 3.2%, 4.2% { fill: #ffd8b5; } 4.8%, 100% { fill: #f5f3f3; } }
+  @keyframes s1k8 { 0%, 6.0% { fill: #f5f3f3; } 6.6%, 7.6% { fill: #ffd8b5; } 8.2%, 100% { fill: #f5f3f3; } }
+  @keyframes s1k9 { 0%, 9.3% { fill: #f5f3f3; } 9.9%, 10.9% { fill: #ffd8b5; } 11.5%, 100% { fill: #f5f3f3; } }
+
+  .s1-f7 { animation: s1f7 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s1-f8 { animation: s1f8 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s1-f9 { animation: s1f9 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s1f7 { 0%, 2.3% { opacity: 0; transform: scale(0.7); } 3.2% { opacity: 1; transform: scale(1); } 4.3% { opacity: 1; transform: scale(0.9); } 5.0%, 100% { opacity: 0; transform: scale(0.7); } }
+  @keyframes s1f8 { 0%, 5.7% { opacity: 0; transform: scale(0.7); } 6.6% { opacity: 1; transform: scale(1); } 7.7% { opacity: 1; transform: scale(0.9); } 8.4%, 100% { opacity: 0; transform: scale(0.7); } }
+  @keyframes s1f9 { 0%, 9.0% { opacity: 0; transform: scale(0.7); } 9.9% { opacity: 1; transform: scale(1); } 11.0% { opacity: 1; transform: scale(0.9); } 11.7%, 100% { opacity: 0; transform: scale(0.7); } }
+
+  .s1-r7 { animation: s1r7 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s1-r8 { animation: s1r8 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s1-r9 { animation: s1r9 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s1r7 { 0%, 3.0% { opacity: 0; transform: scale(0.4); } 3.3% { opacity: 0.9; transform: scale(0.6); } 5.2% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+  @keyframes s1r8 { 0%, 6.4% { opacity: 0; transform: scale(0.4); } 6.7% { opacity: 0.9; transform: scale(0.6); } 8.6% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+  @keyframes s1r9 { 0%, 9.7% { opacity: 0; transform: scale(0.4); } 10.0% { opacity: 0.9; transform: scale(0.6); } 11.9% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+
+  /* SCENE 2: Numpad lock - double tap ctrl, lock icon, tap 0 and Enter, Esc unlocks */
+  .s2-lock { animation: s2lock 21s linear infinite; }
+  @keyframes s2lock {
+    0%, 19.0% { opacity: 0; }
+    19.3%, 25.4% { opacity: 1; }
+    25.7%, 100% { opacity: 0; }
+  }
+  .s2-numpad-scr { animation: s2numscr 21s linear infinite; }
+  @keyframes s2numscr {
+    0%, 19.0% { opacity: 0.25; }
+    19.3%, 25.4% { opacity: 1; }
+    25.7%, 100% { opacity: 0.25; }
+  }
+  .s2-digit0 { animation: s2d0 21s linear infinite; }
+  @keyframes s2d0 { 0%, 20.8% { opacity: 0; } 21.0%, 28.4% { opacity: 1; } 28.57%, 100% { opacity: 0; } }
+  .s2-enter-ok { animation: s2entok 21s linear infinite; }
+  @keyframes s2entok { 0%, 23.0% { opacity: 0; } 23.2%, 25.4% { opacity: 1; } 25.7%, 100% { opacity: 0; } }
+  .s2-unlocked { animation: s2unlk 21s linear infinite; }
+  @keyframes s2unlk { 0%, 25.5% { opacity: 0; } 25.8%, 28.4% { opacity: 1; } 28.57%, 100% { opacity: 0; } }
+
+  .s2-k0 { animation: s2k0 21s linear infinite; }
+  .s2-kent { animation: s2kent 21s linear infinite; }
+  @keyframes s2k0 { 0%, 20.3% { fill: #f5f3f3; } 20.9%, 21.7% { fill: #ffd8b5; } 22.2%, 100% { fill: #f5f3f3; } }
+  @keyframes s2kent { 0%, 22.5% { fill: #f5f3f3; } 23.1%, 23.9% { fill: #ffd8b5; } 24.4%, 100% { fill: #f5f3f3; } }
+
+  .s2-f0 { animation: s2f0 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s2-fent { animation: s2fent 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s2f0 { 0%, 20.0% { opacity: 0; transform: scale(0.7); } 20.9% { opacity: 1; transform: scale(1); } 21.9% { opacity: 1; transform: scale(0.9); } 22.4%, 100% { opacity: 0; } }
+  @keyframes s2fent { 0%, 22.2% { opacity: 0; transform: scale(0.7); } 23.1% { opacity: 1; transform: scale(1); } 24.1% { opacity: 1; transform: scale(0.9); } 24.6%, 100% { opacity: 0; } }
+
+  .s2-r0 { animation: s2r0 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s2-rent { animation: s2rent 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s2r0 { 0%, 20.8% { opacity: 0; transform: scale(0.4); } 21.0% { opacity: 0.9; transform: scale(0.6); } 22.6% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+  @keyframes s2rent { 0%, 23.0% { opacity: 0; transform: scale(0.4); } 23.2% { opacity: 0.9; transform: scale(0.6); } 24.8% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+
+  /* SCENE 3: Brightness - slide up LEFT edge */
+  .s3-finger { animation: s3Slide 21s linear infinite; }
+  @keyframes s3Slide {
+    0%, 29.5% { transform: translateY(0px); opacity: 0; }
+    30.5% { transform: translateY(0px); opacity: 1; }
+    40.0% { transform: translateY(-170px); opacity: 1; }
+    41.5%, 100% { transform: translateY(-170px); opacity: 0; }
+  }
+  .s3-trail { animation: s3Trail 21s linear infinite; }
+  @keyframes s3Trail {
+    0%, 30.5% { opacity: 0; height: 0px; transform: translateY(0px); }
+    35.0% { opacity: 0.55; height: 85px; transform: translateY(-85px); }
+    40.0% { opacity: 0.55; height: 170px; transform: translateY(-170px); }
+    41.5%, 100% { opacity: 0; height: 0px; transform: translateY(-170px); }
+  }
+  .s3-bar { animation: s3Bar 21s linear infinite; }
+  @keyframes s3Bar {
+    0%, 30.5% { width: 32px; }
+    40.0%, 42.7% { width: 156px; }
+    42.85%, 100% { width: 32px; }
+  }
+  .s3-dim { animation: s3Dim 21s linear infinite; }
+  @keyframes s3Dim {
+    0%, 30.5% { opacity: 0.42; }
+    40.0%, 42.7% { opacity: 0; }
+    42.85%, 100% { opacity: 0.42; }
+  }
+
+  /* SCENE 4: Volume - slide up RIGHT edge */
+  .s4-finger { animation: s4Slide 21s linear infinite; }
+  @keyframes s4Slide {
+    0%, 43.8% { transform: translateY(0px); opacity: 0; }
+    44.8% { transform: translateY(0px); opacity: 1; }
+    54.3% { transform: translateY(-170px); opacity: 1; }
+    55.8%, 100% { transform: translateY(-170px); opacity: 0; }
+  }
+  .s4-trail { animation: s4Trail 21s linear infinite; }
+  @keyframes s4Trail {
+    0%, 44.8% { opacity: 0; height: 0px; transform: translateY(0px); }
+    49.5% { opacity: 0.55; height: 85px; transform: translateY(-85px); }
+    54.3% { opacity: 0.55; height: 170px; transform: translateY(-170px); }
+    55.8%, 100% { opacity: 0; height: 0px; transform: translateY(-170px); }
+  }
+  .s4-bar { animation: s4Bar 21s linear infinite; }
+  @keyframes s4Bar {
+    0%, 44.8% { width: 24px; }
+    54.3%, 57.0% { width: 156px; }
+    57.14%, 100% { width: 24px; }
+  }
+
+  /* SCENE 5: Corners - TL screenshot flash, TR mute, BL sleep/wake */
+  .s5-ftl { animation: s5ftl 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s5-ftr { animation: s5ftr 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s5-fbl { animation: s5fbl 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s5ftl { 0%, 58.0% { opacity: 0; } 58.5%, 59.1% { opacity: 1; transform: scale(1); } 59.4% { opacity: 0.2; } 59.7%, 60.3% { opacity: 1; transform: scale(0.95); } 60.8%, 100% { opacity: 0; } }
+  @keyframes s5ftr { 0%, 62.3% { opacity: 0; } 62.8%, 63.4% { opacity: 1; transform: scale(1); } 63.7% { opacity: 0.2; } 64.0%, 64.6% { opacity: 1; transform: scale(0.95); } 65.1%, 100% { opacity: 0; } }
+  @keyframes s5fbl { 0%, 66.6% { opacity: 0; } 67.1%, 67.7% { opacity: 1; transform: scale(1); } 68.0% { opacity: 0.2; } 68.3%, 68.9% { opacity: 1; transform: scale(0.95); } 69.4%, 100% { opacity: 0; } }
+
+  .s5-rtl { animation: s5rtl 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s5-rtr { animation: s5rtr 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .s5-rbl { animation: s5rbl 21s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes s5rtl { 0%, 59.6% { opacity: 0; transform: scale(0.4); } 59.8% { opacity: 0.9; transform: scale(0.6); } 61.5% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+  @keyframes s5rtr { 0%, 63.9% { opacity: 0; transform: scale(0.4); } 64.1% { opacity: 0.9; transform: scale(0.6); } 65.8% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+  @keyframes s5rbl { 0%, 68.2% { opacity: 0; transform: scale(0.4); } 68.4% { opacity: 0.9; transform: scale(0.6); } 70.1% { opacity: 0; transform: scale(2.2); } 100% { opacity: 0; } }
+
+  .s5-flash { animation: s5Flash 21s linear infinite; }
+  @keyframes s5Flash { 0%, 59.8% { opacity: 0; } 60.1% { opacity: 0.95; } 61.4%, 100% { opacity: 0; } }
+  .s5-shot-badge { animation: s5Shot 21s linear infinite; }
+  @keyframes s5Shot { 0%, 60.0% { opacity: 0; } 60.3%, 62.2% { opacity: 1; } 62.5%, 100% { opacity: 0; } }
+  .s5-mute { animation: s5Mute 21s linear infinite; }
+  @keyframes s5Mute { 0%, 64.1% { opacity: 0; } 64.4%, 66.5% { opacity: 1; } 66.8%, 100% { opacity: 0; } }
+  .s5-sleep { animation: s5Sleep 21s linear infinite; }
+  @keyframes s5Sleep { 0%, 68.4% { opacity: 0; } 68.9%, 70.2% { opacity: 0.9; } 70.8%, 100% { opacity: 0; } }
+
+  /* SCENE 6: Snap - 2 fingers swipe left, diag up-right, up, down */
+  .s6-win { animation: s6Win 21s linear infinite; }
+  @keyframes s6Win {
+    0%, 72.5% { transform: translate(0px, 0px) scale(1, 1); }
+    74.5%, 75.8% { transform: translate(-110px, -62px) scale(0.84, 1.56); }
+    77.5%, 78.8% { transform: translate(206px, -62px) scale(0.84, 0.77); }
+    80.5%, 81.8% { transform: translate(-110px, -62px) scale(1.68, 1.56); }
+    83.5%, 85.6% { transform: translate(0px, 0px) scale(1, 1); }
+    100% { transform: translate(0px, 0px) scale(1, 1); }
+  }
+  .s6-fingers { animation: s6Fingers 21s linear infinite; }
+  @keyframes s6Fingers {
+    0%, 72.0% { transform: translate(0px, 0px); opacity: 0; }
+    72.6% { transform: translate(0px, 0px); opacity: 1; }
+    74.4% { transform: translate(-110px, 0px); opacity: 1; }
+    75.6% { transform: translate(-40px, 20px); opacity: 1; }
+    77.4% { transform: translate(75px, -55px); opacity: 1; }
+    78.6% { transform: translate(0px, 30px); opacity: 1; }
+    80.4% { transform: translate(0px, -65px); opacity: 1; }
+    81.6% { transform: translate(0px, -45px); opacity: 1; }
+    83.4% { transform: translate(0px, 50px); opacity: 1; }
+    84.6%, 100% { transform: translate(0px, 50px); opacity: 0; }
+  }
+  .s6-tr-left { animation: s6TrL 21s linear infinite; }
+  .s6-tr-diag { animation: s6TrD 21s linear infinite; }
+  .s6-tr-up { animation: s6TrU 21s linear infinite; }
+  .s6-tr-down { animation: s6TrDn 21s linear infinite; }
+  @keyframes s6TrL { 0%, 72.6% { opacity: 0; } 73.2%, 74.3% { opacity: 0.55; } 74.8%, 100% { opacity: 0; } }
+  @keyframes s6TrD { 0%, 75.8% { opacity: 0; } 76.4%, 77.3% { opacity: 0.55; } 77.8%, 100% { opacity: 0; } }
+  @keyframes s6TrU { 0%, 78.8% { opacity: 0; } 79.4%, 80.3% { opacity: 0.55; } 80.8%, 100% { opacity: 0; } }
+  @keyframes s6TrDn { 0%, 81.8% { opacity: 0; } 82.4%, 83.3% { opacity: 0.55; } 83.8%, 100% { opacity: 0; } }
+
+  /* SCENE 7: Divider - resize two windows side by side */
+  .s7-left-win { animation: s7L 21s linear infinite; }
+  .s7-right-win { animation: s7R 21s linear infinite; }
+  .s7-bar { animation: s7B 21s linear infinite; }
+  .s7-finger { animation: s7F 21s linear infinite; }
+  .s7-trail { animation: s7Tr 21s linear infinite; }
+  .s7-cursor { animation: s7Cur 21s linear infinite; }
+  @keyframes s7L {
+    0%, 87.5% { width: 294px; }
+    91.5%, 93.2% { width: 394px; }
+    96.5%, 99.8% { width: 224px; }
+    100% { width: 294px; }
+  }
+  @keyframes s7R {
+    0%, 87.5% { x: 406px; width: 294px; }
+    91.5%, 93.2% { x: 506px; width: 194px; }
+    96.5%, 99.8% { x: 336px; width: 364px; }
+    100% { x: 406px; width: 294px; }
+  }
+  @keyframes s7B {
+    0%, 87.5% { transform: translateX(0px); }
+    91.5%, 93.2% { transform: translateX(100px); }
+    96.5%, 99.8% { transform: translateX(-70px); }
+    100% { transform: translateX(0px); }
+  }
+  @keyframes s7Cur {
+    0%, 87.5% { transform: translateX(0px); }
+    91.5%, 93.2% { transform: translateX(100px); }
+    96.5%, 99.8% { transform: translateX(-70px); }
+    100% { transform: translateX(0px); }
+  }
+  @keyframes s7F {
+    0%, 86.5% { transform: translateX(0px); opacity: 0; }
+    87.5% { transform: translateX(0px); opacity: 1; }
+    91.5%, 93.2% { transform: translateX(100px); opacity: 1; }
+    96.5%, 98.2% { transform: translateX(-70px); opacity: 1; }
+    99.2%, 100% { transform: translateX(-70px); opacity: 0; }
+  }
+  @keyframes s7Tr {
+    0%, 88.2% { opacity: 0; }
+    90.0%, 92.2% { opacity: 0.5; }
+    94.0%, 97.2% { opacity: 0.5; }
+    98.5%, 100% { opacity: 0; }
+  }
+</style>
+  </defs>
+  <rect width="800" height="900" fill="#1e2025"/>
+  <rect x="80" y="32" width="640" height="380" rx="18" fill="#e9eaee" stroke="#fff" stroke-width="3"/>
+  <rect x="80" y="44" width="640" height="14" fill="#d4d5db"/>
+  <rect x="140" y="516" width="520" height="340" rx="28" fill="#e4e4e8" stroke="#fff" stroke-width="3"/>
+
+<!-- ===== SCENE 1 SCREEN: Numpad Hold ===== -->
+<g class="s1">
+  <!-- App Window with text box -->
+  <rect x="120" y="88" width="260" height="230" rx="12" fill="#ffffff" stroke="#d2d2d6" stroke-width="1.5"/>
+  <rect x="120" y="88" width="260" height="30" rx="12" fill="#f3f3f6"/>
+  <rect x="120" y="106" width="260" height="12" fill="#f3f3f6"/>
+  <circle cx="138" cy="103" r="4.5" fill="#c8c8ce"/>
+  <circle cx="152" cy="103" r="4.5" fill="#d8d8de"/>
+  <circle cx="166" cy="103" r="4.5" fill="#d8d8de"/>
+  <rect x="142" y="152" width="216" height="58" rx="10" fill="#f6f6f8" stroke="#d0d0d6" stroke-width="1.5"/>
+  <text x="162" y="191" font-size="30" font-weight="600" fill="#4a4a50" class="s1-digit7">7</text>
+  <text x="182" y="191" font-size="30" font-weight="600" fill="#4a4a50" class="s1-digit8">8</text>
+  <text x="202" y="191" font-size="30" font-weight="600" fill="#4a4a50" class="s1-digit9">9</text>
+  <rect x="224" y="167" width="2.5" height="28" rx="1" fill="#ff8a2b"/>
+  <rect x="142" y="232" width="160" height="8" rx="4" fill="#e5e5ea"/>
+  <rect x="142" y="252" width="190" height="8" rx="4" fill="#ececf0"/>
+  <rect x="142" y="272" width="120" height="8" rx="4" fill="#ececf0"/>
+
+  <!-- Translucent Numpad Overlay on Screen -->
+  <g transform="translate(418, 128)" opacity="0.88">
+    <rect x="0" y="0" width="256" height="176" rx="14" fill="#d8d8d8" fill-opacity="0.72" stroke="#c0c0c6" stroke-width="1"/>
+    <!-- Left col -->
+    <rect x="10" y="10" width="52" height="46" rx="8" fill="#f8f6f6" fill-opacity="0.88"/>
+    <path d="M44,26 L30,26 L23,33 L30,40 L44,40 Z" fill="none" stroke="#6e6e73" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M33,30 L39,36 M39,30 L33,36" stroke="#6e6e73" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="10" y="65" width="52" height="46" rx="8" fill="#f8f6f6" fill-opacity="0.88"/>
+    <text x="36" y="95" text-anchor="middle" font-size="19" fill="#6e6e73">C</text>
+    <rect x="10" y="120" width="52" height="46" rx="8" fill="#f8f6f6" fill-opacity="0.88"/>
+    <path d="M42,138 L42,145 L29,145 M34,140 L29,145 L34,150" fill="none" stroke="#2c2c2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right grid -->
+    <rect x="74" y="10" width="52" height="33" rx="7" fill="#f5f5f5" class="s1-k7" fill-opacity="0.9"/>
+    <text x="100" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">7</text>
+    <rect x="134" y="10" width="52" height="33" rx="7" fill="#f5f5f5" class="s1-k8" fill-opacity="0.9"/>
+    <text x="160" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">8</text>
+    <rect x="194" y="10" width="52" height="33" rx="7" fill="#f5f5f5" class="s1-k9" fill-opacity="0.9"/>
+    <text x="220" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">9</text>
+    <rect x="74" y="51" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="100" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">4</text>
+    <rect x="134" y="51" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="160" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">5</text>
+    <rect x="194" y="51" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="220" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">6</text>
+    <rect x="74" y="92" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="100" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">1</text>
+    <rect x="134" y="92" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="160" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">2</text>
+    <rect x="194" y="92" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="220" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">3</text>
+    <rect x="74" y="133" width="112" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="130" y="156" text-anchor="middle" font-size="17" fill="#6e6e73">0</text>
+    <rect x="194" y="133" width="52" height="33" rx="7" fill="#f5f5f5" fill-opacity="0.9"/>
+    <text x="220" y="156" text-anchor="middle" font-size="17" fill="#6e6e73">.</text>
+  </g>
+</g>
+
+<!-- ===== SCENE 2 SCREEN: Numpad Lock ===== -->
+<g class="s2">
+  <rect x="120" y="88" width="260" height="230" rx="12" fill="#ffffff" stroke="#d2d2d6" stroke-width="1.5"/>
+  <rect x="120" y="88" width="260" height="30" rx="12" fill="#f3f3f6"/>
+  <rect x="120" y="106" width="260" height="12" fill="#f3f3f6"/>
+  <circle cx="138" cy="103" r="4.5" fill="#c8c8ce"/>
+  <circle cx="152" cy="103" r="4.5" fill="#d8d8de"/>
+  <circle cx="166" cy="103" r="4.5" fill="#d8d8de"/>
+  <rect x="142" y="152" width="216" height="58" rx="10" fill="#f6f6f8" stroke="#d0d0d6" stroke-width="1.5"/>
+  <text x="162" y="191" font-size="30" font-weight="600" fill="#4a4a50" class="s2-digit0">0</text>
+  <g class="s2-enter-ok">
+    <rect x="294" y="167" width="48" height="28" rx="6" fill="#e8e8ed"/>
+    <text x="318" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#555">↵</text>
+  </g>
+  <g class="s2-unlocked">
+    <rect x="142" y="232" width="120" height="30" rx="8" fill="#efefef"/>
+    <text x="202" y="252" text-anchor="middle" font-size="13" font-weight="600" fill="#636366">Unlocked</text>
+  </g>
+
+  <!-- Lock icon badge -->
+  <g class="s2-lock" transform="translate(500, 82)">
+    <rect x="0" y="0" width="92" height="34" rx="17" fill="#6e6e73"/>
+    <rect x="20" y="15" width="16" height="12" rx="2.5" fill="#ffffff"/>
+    <path d="M23,15 L23,11 A5,5 0 0 1 33,11 L33,15" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="43" y="22" font-size="12" font-weight="600" fill="#ffffff">Locked</text>
+  </g>
+
+  <!-- Translucent Numpad Overlay -->
+  <g class="s2-numpad-scr" transform="translate(418, 128)">
+    <rect x="0" y="0" width="256" height="176" rx="14" fill="#d8d8d8" fill-opacity="0.72" stroke="#c0c0c6" stroke-width="1"/>
+    <rect x="10" y="10" width="52" height="46" rx="8" fill="#f8f6f6"/>
+    <path d="M44,26 L30,26 L23,33 L30,40 L44,40 Z" fill="none" stroke="#6e6e73" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M33,30 L39,36 M39,30 L33,36" stroke="#6e6e73" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="10" y="65" width="52" height="46" rx="8" fill="#f8f6f6"/>
+    <text x="36" y="95" text-anchor="middle" font-size="19" fill="#6e6e73">C</text>
+    <rect x="10" y="120" width="52" height="46" rx="8" fill="#f8f6f6" class="s2-kent"/>
+    <path d="M42,138 L42,145 L29,145 M34,140 L29,145 L34,150" fill="none" stroke="#2c2c2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="74" y="10" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="100" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">7</text>
+    <rect x="134" y="10" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="160" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">8</text>
+    <rect x="194" y="10" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="220" y="33" text-anchor="middle" font-size="17" fill="#6e6e73">9</text>
+    <rect x="74" y="51" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="100" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">4</text>
+    <rect x="134" y="51" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="160" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">5</text>
+    <rect x="194" y="51" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="220" y="74" text-anchor="middle" font-size="17" fill="#6e6e73">6</text>
+    <rect x="74" y="92" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="100" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">1</text>
+    <rect x="134" y="92" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="160" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">2</text>
+    <rect x="194" y="92" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="220" y="115" text-anchor="middle" font-size="17" fill="#6e6e73">3</text>
+    <rect x="74" y="133" width="112" height="33" rx="7" fill="#f5f5f5" class="s2-k0"/><text x="130" y="156" text-anchor="middle" font-size="17" fill="#6e6e73">0</text>
+    <rect x="194" y="133" width="52" height="33" rx="7" fill="#f5f5f5"/><text x="220" y="156" text-anchor="middle" font-size="17" fill="#6e6e73">.</text>
+  </g>
+</g>
+
+<!-- ===== SCENE 3 SCREEN: Brightness ===== -->
+<g class="s3">
+  <rect x="140" y="100" width="520" height="240" rx="14" fill="#ffffff" stroke="#d8d8dc" stroke-width="1.5"/>
+  <rect x="172" y="132" width="220" height="14" rx="7" fill="#e5e5ea"/>
+  <rect x="172" y="162" width="360" height="10" rx="5" fill="#ececf0"/>
+  <rect x="172" y="182" width="300" height="10" rx="5" fill="#ececf0"/>
+  <rect x="172" y="216" width="140" height="90" rx="10" fill="#f2f2f6"/>
+  <rect x="330" y="216" width="140" height="90" rx="10" fill="#f2f2f6"/>
+  <!-- Brightness dim layer -->
+  <rect x="80" y="58" width="640" height="354" fill="#2c2c2e" class="s3-dim"/>
+  <!-- Sun OSD Indicator -->
+  <g transform="translate(270, 175)">
+    <rect x="0" y="0" width="260" height="96" rx="18" fill="#ffffff" fill-opacity="0.95" stroke="#d0d0d5" stroke-width="1.5"/>
+    <!-- Sun icon -->
+    <circle cx="48" cy="48" r="12" fill="none" stroke="#636366" stroke-width="2.5"/>
+    <g stroke="#636366" stroke-width="2.5" stroke-linecap="round">
+      <line x1="48" y1="26" x2="48" y2="31"/>
+      <line x1="48" y1="65" x2="48" y2="70"/>
+      <line x1="26" y1="48" x2="31" y2="48"/>
+      <line x1="65" y1="48" x2="70" y2="48"/>
+      <line x1="33" y1="33" x2="36.5" y2="36.5"/>
+      <line x1="59.5" y1="59.5" x2="63" y2="63"/>
+      <line x1="63" y1="33" x2="59.5" y2="36.5"/>
+      <line x1="36.5" y1="59.5" x2="33" y2="63"/>
+    </g>
+    <!-- Progress bar -->
+    <rect x="84" y="42" width="156" height="12" rx="6" fill="#e5e5ea"/>
+    <rect x="84" y="42" width="32" height="12" rx="6" fill="#ff9f43" class="s3-bar"/>
+  </g>
+</g>
+
+<!-- ===== SCENE 4 SCREEN: Volume ===== -->
+<g class="s4">
+  <rect x="140" y="100" width="520" height="240" rx="14" fill="#ffffff" stroke="#d8d8dc" stroke-width="1.5"/>
+  <rect x="172" y="132" width="220" height="14" rx="7" fill="#e5e5ea"/>
+  <rect x="172" y="162" width="360" height="10" rx="5" fill="#ececf0"/>
+  <rect x="172" y="182" width="300" height="10" rx="5" fill="#ececf0"/>
+  <!-- Speaker OSD Indicator -->
+  <g transform="translate(270, 175)">
+    <rect x="0" y="0" width="260" height="96" rx="18" fill="#ffffff" fill-opacity="0.95" stroke="#d0d0d5" stroke-width="1.5"/>
+    <!-- Speaker icon -->
+    <path d="M29,40 L39,40 L51,30 L51,66 L39,56 L29,56 Z" fill="#636366"/>
+    <path d="M57,41 A10,10 0 0 1 57,55" fill="none" stroke="#636366" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M62,35 A18,18 0 0 1 62,61" fill="none" stroke="#636366" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Progress bar -->
+    <rect x="84" y="42" width="156" height="12" rx="6" fill="#e5e5ea"/>
+    <rect x="84" y="42" width="24" height="12" rx="6" fill="#ff9f43" class="s4-bar"/>
+  </g>
+</g>
+
+<!-- ===== SCENE 5 SCREEN: Corners ===== -->
+<g class="s5">
+  <rect x="160" y="108" width="480" height="240" rx="14" fill="#ffffff" stroke="#d8d8dc" stroke-width="1.5"/>
+  <rect x="190" y="140" width="180" height="14" rx="7" fill="#e5e5ea"/>
+  <rect x="190" y="170" width="380" height="10" rx="5" fill="#ececf0"/>
+  <rect x="190" y="192" width="320" height="10" rx="5" fill="#ececf0"/>
+  <!-- Screenshot badge -->
+  <g class="s5-shot-badge" transform="translate(310, 185)">
+    <rect x="0" y="0" width="180" height="62" rx="14" fill="#555558" fill-opacity="0.92"/>
+    <rect x="20" y="21" width="28" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/>
+    <circle cx="34" cy="31" r="4.5" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="60" y="37" font-size="16" font-weight="600" fill="#ffffff">Screenshot</text>
+  </g>
+  <!-- Mute OSD -->
+  <g class="s5-mute" transform="translate(335, 165)">
+    <rect x="0" y="0" width="130" height="110" rx="18" fill="#555558" fill-opacity="0.92"/>
+    <path d="M38,44 L48,44 L60,34 L60,70 L48,60 L38,60 Z" fill="#ffffff"/>
+    <path d="M68,45 L84,61 M84,45 L68,61" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <text x="65" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Muted</text>
+  </g>
+  <!-- Screenshot Flash -->
+  <rect x="80" y="32" width="640" height="380" fill="#ffffff" class="s5-flash"/>
+  <!-- Sleep Overlay -->
+  <g class="s5-sleep">
+    <rect x="80" y="32" width="640" height="380" fill="#1c1c1e"/>
+    <text x="400" y="228" text-anchor="middle" font-size="22" font-weight="500" fill="#8e8e93">Sleeping…</text>
+  </g>
+</g>
+
+<!-- ===== SCENE 6 SCREEN: Snap ===== -->
+<g class="s6">
+  <!-- Window guides (subtle) -->
+  <rect x="92" y="70" width="302" height="330" rx="10" fill="none" stroke="#d5d5da" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="406" y="70" width="302" height="160" rx="10" fill="none" stroke="#d5d5da" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <!-- Animated Window -->
+  <g class="s6-win" style="transform-box: fill-box; transform-origin: 0 0;">
+    <rect x="210" y="132" width="360" height="212" rx="12" fill="#ffffff" stroke="#a8a8b0" stroke-width="1.8"/>
+    <rect x="210" y="132" width="360" height="32" rx="12" fill="#e9e9ee"/>
+    <rect x="210" y="152" width="360" height="12" fill="#e9e9ee"/>
+    <circle cx="228" cy="148" r="4.5" fill="#c0c0c8"/>
+    <circle cx="242" cy="148" r="4.5" fill="#d0d0d8"/>
+    <circle cx="256" cy="148" r="4.5" fill="#d0d0d8"/>
+    <!-- Pointer on title bar -->
+    <path d="M390,144 L390,164 L396,159 L401,168 L404,166 L399,157 L406,157 Z" fill="#3a3a3c" stroke="#fff" stroke-width="1"/>
+    <rect x="236" y="186" width="160" height="10" rx="5" fill="#ececf0"/>
+    <rect x="236" y="210" width="240" height="10" rx="5" fill="#f0f0f4"/>
+    <rect x="236" y="234" width="200" height="10" rx="5" fill="#f0f0f4"/>
+  </g>
+</g>
+
+<!-- ===== SCENE 7 SCREEN: Divider ===== -->
+<g class="s7">
+  <!-- Left Window -->
+  <rect x="100" y="76" width="294" height="316" rx="12" fill="#ffffff" stroke="#b8b8c0" stroke-width="1.5" class="s7-left-win"/>
+  <!-- Right Window -->
+  <rect x="406" y="76" width="294" height="316" rx="12" fill="#ffffff" stroke="#b8b8c0" stroke-width="1.5" class="s7-right-win"/>
+  <!-- Short grey divider handle bar on the border -->
+  <g class="s7-bar">
+    <rect x="396.5" y="198" width="7" height="72" rx="3.5" fill="#8e8e93"/>
+    <!-- Horizontal resize cursor -->
+    <g class="s7-cursor" transform="translate(400, 234)">
+      <rect x="-15" y="-12" width="30" height="24" rx="6" fill="#3a3a3c"/>
+      <path d="M-9,0 L-4,-4 L-4,4 Z M9,0 L4,-4 L4,4 Z" fill="#ffffff"/>
+      <line x1="-5" y1="0" x2="5" y2="0" stroke="#ffffff" stroke-width="2"/>
+    </g>
+  </g>
+</g>
+<!-- Numpad Trackpad Layout (from Numpad.png) -->
+<g class="tp-numpad-layer">
+  <rect x="140" y="516" width="520" height="340" rx="28" fill="#d8d8d8"/>
+  <!-- Left column: Backspace, C, Enter -->
+  <rect x="164" y="538" width="110" height="86" rx="18" fill="#f7f4f4"/>
+  <path d="M236,568 L210,568 L196,581 L210,594 L236,594 Z" fill="none" stroke="#6f6f6f" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M216,575 L228,587 M228,575 L216,587" stroke="#6f6f6f" stroke-width="2.6" stroke-linecap="round"/>
+
+  <rect x="164" y="641" width="110" height="86" rx="18" fill="#f7f4f4"/>
+  <text x="219" y="697" text-anchor="middle" font-size="36" fill="#707070">C</text>
+
+  <rect x="164" y="744" width="110" height="86" rx="18" fill="#f7f4f4" class="s2-kent"/>
+  <path d="M234,774 L234,788 L206,788 M215,779 L206,788 L215,797" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right 3x4 grid -->
+  <!-- Row 1: 7 8 9 -->
+  <rect x="298" y="540" width="104" height="62" rx="14" fill="#f5f3f3" class="s1-k7"/>
+  <text x="350" y="582" text-anchor="middle" font-size="32" fill="#707070">7</text>
+  <rect x="415" y="540" width="104" height="62" rx="14" fill="#f5f3f3" class="s1-k8"/>
+  <text x="467" y="582" text-anchor="middle" font-size="32" fill="#707070">8</text>
+  <rect x="532" y="540" width="104" height="62" rx="14" fill="#f5f3f3" class="s1-k9"/>
+  <text x="584" y="582" text-anchor="middle" font-size="32" fill="#707070">9</text>
+  <!-- Row 2: 4 5 6 -->
+  <rect x="298" y="616" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="350" y="658" text-anchor="middle" font-size="32" fill="#707070">4</text>
+  <rect x="415" y="616" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="467" y="658" text-anchor="middle" font-size="32" fill="#707070">5</text>
+  <rect x="532" y="616" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="584" y="658" text-anchor="middle" font-size="32" fill="#707070">6</text>
+  <!-- Row 3: 1 2 3 -->
+  <rect x="298" y="692" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="350" y="734" text-anchor="middle" font-size="32" fill="#707070">1</text>
+  <rect x="415" y="692" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="467" y="734" text-anchor="middle" font-size="32" fill="#707070">2</text>
+  <rect x="532" y="692" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="584" y="734" text-anchor="middle" font-size="32" fill="#707070">3</text>
+  <!-- Row 4: 0 . -->
+  <rect x="298" y="768" width="221" height="62" rx="14" fill="#f5f3f3" class="s2-k0"/>
+  <text x="408" y="810" text-anchor="middle" font-size="32" fill="#707070">0</text>
+  <rect x="532" y="768" width="104" height="62" rx="14" fill="#f5f3f3"/>
+  <text x="584" y="810" text-anchor="middle" font-size="32" fill="#707070">.</text>
+</g>
+
+<!-- Sliding | Corners Trackpad Layout (from Sliding | Corners.png) -->
+<g class="tp-edge-layer">
+  <rect x="140" y="516" width="520" height="340" rx="28" fill="#efefef"/>
+  <!-- Left edge band -->
+  <rect x="140" y="516" width="56" height="340" fill="#d8d8d8"/>
+  <circle cx="168" cy="552" r="13" fill="#efefef"/>
+  <circle cx="168" cy="820" r="13" fill="#efefef"/>
+  <rect x="166" y="586" width="4" height="200" rx="2" fill="#efefef"/>
+  <!-- Right edge band -->
+  <rect x="604" y="516" width="56" height="340" fill="#d8d8d8"/>
+  <circle cx="632" cy="552" r="13" fill="#efefef"/>
+  <circle cx="632" cy="820" r="13" fill="#efefef"/>
+  <rect x="630" y="586" width="4" height="200" rx="2" fill="#efefef"/>
+  <!-- Sun icon inside left -->
+  <g transform="translate(240, 686)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+    <g stroke="#6f6f6f" stroke-width="2.2" stroke-linecap="round">
+      <line x1="0" y1="-20" x2="0" y2="-15"/>
+      <line x1="0" y1="15" x2="0" y2="20"/>
+      <line x1="-20" y1="0" x2="-15" y2="0"/>
+      <line x1="15" y1="0" x2="20" y2="0"/>
+      <line x1="-14" y1="-14" x2="-10.5" y2="-10.5"/>
+      <line x1="10.5" y1="10.5" x2="14" y2="14"/>
+      <line x1="14" y1="-14" x2="10.5" y2="-10.5"/>
+      <line x1="-10.5" y1="10.5" x2="-14" y2="14"/>
+    </g>
+  </g>
+  <!-- Speaker icon inside right -->
+  <g transform="translate(560, 686)">
+    <path d="M-16,-7 L-7,-7 L3,-16 L3,16 L-7,7 L-16,7 Z" fill="#6f6f6f"/>
+    <path d="M8,-6 A9,9 0 0 1 8,6" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M13,-11 A16,16 0 0 1 13,11" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- ===== FINGERS, RIPPLES & TRAILS ===== -->
+<!-- Scene 1 taps: 7, 8, 9 -->
+<g class="s1">
+  <circle cx="350" cy="571" r="20" fill="none" stroke="#ff8a2b" stroke-width="3" class="s1-r7"/>
+  <circle cx="350" cy="571" r="18" fill="#ff8a2b" fill-opacity="0.88" class="s1-f7"/>
+  <circle cx="467" cy="571" r="20" fill="none" stroke="#ff8a2b" stroke-width="3" class="s1-r8"/>
+  <circle cx="467" cy="571" r="18" fill="#ff8a2b" fill-opacity="0.88" class="s1-f8"/>
+  <circle cx="584" cy="571" r="20" fill="none" stroke="#ff8a2b" stroke-width="3" class="s1-r9"/>
+  <circle cx="584" cy="571" r="18" fill="#ff8a2b" fill-opacity="0.88" class="s1-f9"/>
+</g>
+
+<!-- Scene 2 taps: 0, Enter -->
+<g class="s2">
+  <circle cx="408" cy="799" r="20" fill="none" stroke="#ff8a2b" stroke-width="3" class="s2-r0"/>
+  <circle cx="408" cy="799" r="18" fill="#ff8a2b" fill-opacity="0.88" class="s2-f0"/>
+  <circle cx="219" cy="787" r="20" fill="none" stroke="#ff8a2b" stroke-width="3" class="s2-rent"/>
+  <circle cx="219" cy="787" r="18" fill="#ff8a2b" fill-opacity="0.88" class="s2-fent"/>
+</g>
+
+<!-- Scene 3 slide: left edge -->
+<g class="s3">
+  <rect x="160" y="772" width="16" height="0" rx="8" fill="#ff8a2b" class="s3-trail"/>
+  <circle cx="168" cy="772" r="18" fill="#ff8a2b" fill-opacity="0.92" class="s3-finger"/>
+</g>
+
+<!-- Scene 4 slide: right edge -->
+<g class="s4">
+  <rect x="624" y="772" width="16" height="0" rx="8" fill="#ff8a2b" class="s4-trail"/>
+  <circle cx="632" cy="772" r="18" fill="#ff8a2b" fill-opacity="0.92" class="s4-finger"/>
+</g>
+
+<!-- Scene 5 double-taps: TL, TR, BL -->
+<g class="s5">
+  <circle cx="168" cy="552" r="18" fill="none" stroke="#ff8a2b" stroke-width="3" class="s5-rtl"/>
+  <circle cx="168" cy="552" r="17" fill="#ff8a2b" fill-opacity="0.9" class="s5-ftl"/>
+  <circle cx="632" cy="552" r="18" fill="none" stroke="#ff8a2b" stroke-width="3" class="s5-rtr"/>
+  <circle cx="632" cy="552" r="17" fill="#ff8a2b" fill-opacity="0.9" class="s5-ftr"/>
+  <circle cx="168" cy="820" r="18" fill="none" stroke="#ff8a2b" stroke-width="3" class="s5-rbl"/>
+  <circle cx="168" cy="820" r="17" fill="#ff8a2b" fill-opacity="0.9" class="s5-fbl"/>
+</g>
+
+<!-- Scene 6 two-finger swipes -->
+<g class="s6">
+  <line x1="420" y1="686" x2="310" y2="686" stroke="#ff8a2b" stroke-width="10" stroke-linecap="round" class="s6-tr-left"/>
+  <line x1="360" y1="706" x2="475" y2="631" stroke="#ff8a2b" stroke-width="10" stroke-linecap="round" class="s6-tr-diag"/>
+  <line x1="400" y1="716" x2="400" y2="621" stroke="#ff8a2b" stroke-width="10" stroke-linecap="round" class="s6-tr-up"/>
+  <line x1="400" y1="641" x2="400" y2="736" stroke="#ff8a2b" stroke-width="10" stroke-linecap="round" class="s6-tr-down"/>
+  <g class="s6-fingers">
+    <circle cx="384" cy="686" r="17" fill="#ff8a2b" fill-opacity="0.9"/>
+    <circle cx="424" cy="686" r="17" fill="#ff8a2b" fill-opacity="0.9"/>
+  </g>
+</g>
+
+<!-- Scene 7 drag -->
+<g class="s7">
+  <line x1="330" y1="686" x2="500" y2="686" stroke="#ff8a2b" stroke-width="10" stroke-linecap="round" class="s7-trail"/>
+  <circle cx="400" cy="686" r="18" fill="#ff8a2b" fill-opacity="0.92" class="s7-finger"/>
+</g>
+<g class="s1"><rect x="300" y="428" width="96" height="34" rx="8" fill="#fff" stroke="#c7c7cc" class="k-ctrl-s1"/><text x="348" y="450" text-anchor="middle" font-size="15" fill="#222">control</text><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Hold Control to type numbers</text></g>
+<g class="s2"><rect x="300" y="428" width="96" height="34" rx="8" fill="#fff" stroke="#c7c7cc" class="k-ctrl-s2"/><text x="348" y="450" text-anchor="middle" font-size="15" fill="#222">control</text><rect x="412" y="428" width="70" height="34" rx="8" fill="#fff" class="k-esc-s2"/><text x="447" y="450" text-anchor="middle" font-size="15" fill="#222">esc</text><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Double-tap Control to lock, Esc to unlock</text></g>
+<g class="s3"><rect x="300" y="428" width="96" height="34" rx="8" fill="#fff" stroke="#c7c7cc" class="k-opt"/><text x="348" y="450" text-anchor="middle" font-size="15" fill="#222">option</text><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Hold Option, slide the left edge for brightness</text></g>
+<g class="s4"><rect x="300" y="428" width="96" height="34" rx="8" fill="#fff" stroke="#c7c7cc" class="k-opt"/><text x="348" y="450" text-anchor="middle" font-size="15" fill="#222">option</text><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Hold Option, slide the right edge for volume</text></g>
+<g class="s5"><rect x="300" y="428" width="96" height="34" rx="8" fill="#fff" stroke="#c7c7cc" class="k-opt"/><text x="348" y="450" text-anchor="middle" font-size="15" fill="#222">option</text><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Hold Option, double-tap a corner</text></g>
+<g class="s6"><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Two-finger swipe on a title bar to snap</text></g>
+<g class="s7"><text x="400" y="494" text-anchor="middle" font-size="22" fill="#fff">Drag the divider to resize both windows</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0OGVhMTcyYy0xNTUxLTRiMDUtOTExNy05OTdlNDQ5ZjlmOWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaINpjoDvCSXF0mCGtC+CsmoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMGNlMDI2OS0xYjY4LTRhZWItODEwNS0zOGE2NzUzMzYxMjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoc+aAunTkXGI7XSPptyLMLgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzPrzmb49tpZH7aBjYMKod0o1DGYGnUELNSgWxWYsLBOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFxrEIWtdVBNpimqqcD6F6cAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBYFncunNvO4SXFXsdP1Dz+Uo2jyaxgZLyJcIQUVh2GCZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GaCYZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ4ZWExNzJjLTE1NTEtNGIwNS05MTE3LTk5N2U0NDlmOWY5Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhhNDEwMGJjLWUzNjUtNDJkNC05MDFlLWY1NWMxNDU3OTZhOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDM+vOZvj22lkftoGNgwqh3SjUMZgadQQs1KBbFZiwsE6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvGX1S5+yhBx0AT1OXbibZ8WGTkm9WDUtPawYAsg+aceiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggerQ40aRgtlo2PoBhHBLuaLiOtPc+KQc0RcRwy91JyoR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKtKPne2D7aiH5zJ9AQkYl3GahokVe1Qwpm7atKPHP/fHSD1OwK8rycfBvvVjls7EmJpgrURWFjLZW8DqGghRHY=</c2pa:manifest></metadata></svg>
