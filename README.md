@@ -7,8 +7,14 @@ A macOS menu bar app that turns your trackpad into a numpad and adds edge contro
 ## Features
 
 - **Numpad:** hold Control, or double-tap it to lock. Tap Control or press Esc to unlock. Touch a zone to type.
+### Numpad
+<img src="screenshots/Numpad.png" alt="Numpad preview in light mode" width="600">
+
 - **Sliders:** hold Option and slide along the left edge (brightness) or right edge (volume).
 - **Corners:** hold Option and double-tap a corner to run an action.
+### Sliding | Corner actions
+<img src="screenshots/Sliding | Corners.png" alt="Sliding edges settings" width="600">
+
 - **Window gestures:** two-finger swipe on a window's title bar to fill, halve, quarter, restore or minimize.
 - **Drag dividers:** drag the border between two side-by-side windows to resize both.
 
