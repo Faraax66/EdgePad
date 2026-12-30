@@ -201,6 +201,11 @@ private enum OSD {
     static let brightness: Int64 = 1, volume: Int64 = 3, mute: Int64 = 4
 
     static func show(_ image: Int64, level: Double) {
+        // 16 or higher covers macOS 26+, which can report itself as 16 to apps built with older tools.
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 16 {
+            Indicator.show(image, level: level)
+            return
+        }
         typealias Show = @convention(c) (AnyObject, Selector, Int64, UInt32, UInt32, UInt32,
                                          UInt32, UInt32, Bool) -> Void
         _ = dlopen("/System/Library/PrivateFrameworks/OSD.framework/OSD", RTLD_LAZY)
@@ -217,7 +222,7 @@ private enum OSD {
 }
 enum CornerAction: String, CaseIterable, Identifiable {
     case nothing, muteSound, muteMic, playPause, nextTrack, missionControl
-    case appWindows, showDesktop, spotlight, screenshot, lockScreen, sleepDisplay
+    case appWindows, showDesktop, spotlight, screenshot, copyArea, lockScreen, sleepDisplay
     var id: Self { self }
 
     var name: String {
@@ -232,6 +237,7 @@ enum CornerAction: String, CaseIterable, Identifiable {
         case .showDesktop: "Show desktop"
         case .spotlight: "Spotlight"
         case .screenshot: "Screenshot"
+        case .copyArea: "Copy selected area"
         case .lockScreen: "Lock screen"
         case .sleepDisplay: "Sleep display"
         }
@@ -260,6 +266,7 @@ enum CornerAction: String, CaseIterable, Identifiable {
         case .showDesktop: dock("com.apple.showdesktop.awake")
         case .spotlight: press(49, .maskCommand)
         case .screenshot: press(20, [.maskCommand, .maskShift])
+        case .copyArea: press(21, [.maskControl, .maskShift, .maskCommand])
         case .lockScreen: press(12, [.maskCommand, .maskControl])
         case .sleepDisplay:
             _ = try? Process.run(URL(fileURLWithPath: "/usr/bin/pmset"), arguments: ["displaysleepnow"])
@@ -303,5 +310,48 @@ enum CornerAction: String, CaseIterable, Identifiable {
         muted = muted == 0 ? 1 : 0
         AudioObjectSetPropertyData(device, &address, 0, nil, 4, &muted)
         NSSound(named: muted == 1 ? "Bottle" : "Pop")?.play()   // there's no on-screen indicator
+    }
+}
+private enum Indicator {
+    static let icon = NSImageView(frame: NSRect(x: 18, y: 14, width: 28, height: 28))
+    static let bar = NSProgressIndicator(frame: NSRect(x: 58, y: 18, width: 144, height: 20))
+    static var hide: DispatchWorkItem?
+
+    static let panel: NSPanel = {
+        let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 220, height: 56),
+                        styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        let back = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 220, height: 56))
+        back.material = .hudWindow
+        back.state = .active
+        back.wantsLayer = true
+        back.layer?.cornerRadius = 16
+        bar.isIndeterminate = false
+        bar.maxValue = 1
+        back.addSubview(icon)
+        back.addSubview(bar)
+        p.contentView = back
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.level = .statusBar
+        p.ignoresMouseEvents = true
+        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        return p
+    }()
+
+    static func show(_ image: Int64, level: Double) {
+        let window = panel
+        let name = image == OSD.brightness ? "sun.max.fill"
+            : image == OSD.mute ? "speaker.slash.fill" : "speaker.wave.2.fill"
+        icon.image = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 20, weight: .medium))
+        bar.doubleValue = level
+        if let screen = NSScreen.main?.visibleFrame {
+            window.setFrameOrigin(NSPoint(x: screen.midX - 110, y: screen.minY + 80))
+        }
+        window.orderFrontRegardless()
+        hide?.cancel()
+        let work = DispatchWorkItem { window.orderOut(nil) }
+        hide = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
     }
 }
