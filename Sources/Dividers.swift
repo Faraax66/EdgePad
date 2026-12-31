@@ -88,7 +88,7 @@ final class Dividers {
             self.pair = nil
         }
         hover = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
     }
 
     private func followDrag(_ p: CGPoint) {
